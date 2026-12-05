@@ -74,7 +74,7 @@ for res = range ch { println(res.Url) }
 | `httpool.fuzzParams` | `i any` | `HttpPoolConfigOption` | 是一个 HTTP 连接池配置选项，用于为 fuzztag 渲染提供额外的参数表 |
 | `httpool.host` | `h string, isHttps bool` | `HttpPoolConfigOption` | 是一个 HTTP 连接池/批量请求配置选项，用于强制指定请求实际连接的目标主机（覆盖报文中的 Host） |
 | `httpool.https` | `f bool` | `HttpPoolConfigOption` | 是一个 HTTP 连接池/批量请求配置选项，用于设置是否以 HTTPS 协议发送请求 |
-| `httpool.noFixContentLength` | `f bool` | `HttpPoolConfigOption` | 是一个 HTTP 连接池/批量请求配置选项，用于设置是否不自动修复 Content-Length 头 |
+| `httpool.noFixContentLength` | `f bool` | `HttpPoolConfigOption` | 是一个 HTTP 连接池/批量请求配置选项，用于开启「不修复数据包」模式 |
 | `httpool.noRedirect` | `i bool` | `HttpPoolConfigOption` | 是一个 HTTP 连接池配置选项，用于设置是否禁止跟随重定向 |
 | `httpool.perRequestTimeout` | `f float64` | `HttpPoolConfigOption` | 是一个 HTTP 连接池/批量请求配置选项，用于设置单个请求的超时时间（单位：秒） |
 | `httpool.port` | `port int` | `HttpPoolConfigOption` | 是一个 HTTP 连接池/批量请求配置选项，用于强制指定请求实际连接的目标端口 |

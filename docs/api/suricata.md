@@ -198,7 +198,7 @@ LoadStatefulRules(path string, envs ...string) (*StatefulRuleSet, error)
 parses one .rules file or a directory, then compiles every
 rule independently. Unsupported rules and duplicate identities are reported
 in Rejected instead of aborting the whole ruleset, which is what real ET
-corpora require. Rules that are returned are known to compile in M1.
+corpora require. Recoverable parse errors are reported in ParseDiagnostics.
 
 **必填参数**
 
@@ -229,9 +229,8 @@ LoadSuricataRules(path string, envs ...string) ([]*surirule.Rule, error)
 
 reads one .rules file or every .rules file under a
 directory. Files are parsed in lexical order so rule order and flowbits
-writers stay deterministic. Tolerant parsing is available directly through
-ParseSuricata; this helper surfaces parse failures instead of silently
-dropping a file.
+writers stay deterministic. Use LoadStatefulRules to inspect diagnostics
+from files where parsing recovered some rules.
 
 **必填参数**
 

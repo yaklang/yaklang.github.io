@@ -25,7 +25,7 @@
 | [fuzzx.host](#host) | `h string, isHttps bool` | `HttpPoolConfigOption` | 是一个 HTTP 连接池/批量请求配置选项，用于强制指定请求实际连接的目标主机（覆盖报文中的 Host） |
 | [fuzzx.https](#https) | `f bool` | `HttpPoolConfigOption` | 是一个 HTTP 连接池/批量请求配置选项，用于设置是否以 HTTPS 协议发送请求 |
 | [fuzzx.namingContext](#namingcontext) | `invokerName string` | `HttpPoolConfigOption` | 是一个 HTTP 连接池/批量请求配置选项，用于设置命名调用上下文以便对并发任务进行分组限流 |
-| [fuzzx.noFixContentLength](#nofixcontentlength) | `f bool` | `HttpPoolConfigOption` | 是一个 HTTP 连接池/批量请求配置选项，用于设置是否不自动修复 Content-Length 头 |
+| [fuzzx.noFixContentLength](#nofixcontentlength) | `f bool` | `HttpPoolConfigOption` | 是一个 HTTP 连接池/批量请求配置选项，用于开启「不修复数据包」模式 |
 | [fuzzx.noRedirect](#noredirect) | `i bool` | `HttpPoolConfigOption` | 是一个 HTTP 连接池/批量请求配置选项，用于设置是否禁止跟随重定向 |
 | [fuzzx.port](#port) | `port int` | `HttpPoolConfigOption` | 是一个 HTTP 连接池/批量请求配置选项，用于强制指定请求实际连接的目标端口 |
 | [fuzzx.redirectTimes](#redirecttimes) | `f int` | `HttpPoolConfigOption` | 是一个 HTTP 连接池/批量请求配置选项，用于设置最大重定向跟随次数 |
@@ -348,13 +348,13 @@ res = httpool.Pool(reqs, fuzzx.namingContext("scan-group-1"))~
 noFixContentLength(f bool) HttpPoolConfigOption
 ```
 
-是一个 HTTP 连接池/批量请求配置选项，用于设置是否不自动修复 Content-Length 头
+是一个 HTTP 连接池/批量请求配置选项，用于开启「不修复数据包」模式
 
 **参数**
 
 |参数名|类型|说明|
 |:--|:--|:--|
-| f | `bool` | 是否禁止自动修复 Content-Length |
+| f | `bool` | 为 true 时请求报文原样发出（不修 CRLF/CL/chunked/multipart）， |
 
 **返回值**
 

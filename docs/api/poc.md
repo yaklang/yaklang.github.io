@@ -3104,7 +3104,7 @@ time.Sleep(100)
 | `poc.jsRedirect` | `b bool` | `PocConfigOption` | 是一个请求选项参数，用于指定是否跟踪JS重定向，默认为false即不会自动跟踪JS重定向 |
 | `poc.json` | `i any` | `PocConfigOption` | 是一个请求选项参数，用于指定请求的 body 为 json 格式，需要传入一个任意类型的参数，会自动转换为 json 格式 |
 | `poc.noBodyBuffer` | `b bool` | `PocConfigOption` | 是一个请求选项参数，用于指定是否禁用响应体缓冲，设置为 true 时可以避免大文件下载时的内存占用 |
-| `poc.noFixContentLength` | `b bool` | `PocConfigOption` | 是一个请求选项参数，用于指定是否修复响应报文中的 Content-Length 字段，默认为 false 即会自动修复Content-Length字段 |
+| `poc.noFixContentLength` | `b bool` | `PocConfigOption` | 是一个请求选项参数，用于指定是否不修复报文，默认为 false 即会自动修复 Content-Length 等字段 |
 | `poc.noRedirect` | `b bool` | `PocConfigOption` | 是一个请求选项参数，用于指定是否跟踪重定向，默认为 false 即会自动跟踪重定向 |
 | `poc.noredirect` | `b bool` | `PocConfigOption` | 是一个请求选项参数，用于指定是否跟踪重定向，默认为 false 即会自动跟踪重定向 |
 | `poc.params` | `i any` | `PocConfigOption` | 是一个请求选项参数，用于在请求时使用传入的值，需要注意的是，它可以很方便地使用 `str.f()`或 f-string 代替 |
