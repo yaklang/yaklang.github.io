@@ -1,8 +1,8 @@
 {
   "project": "yaklang.github.io",
-  "version": "0.432.0",
-  "commit": "c6a0c2801d3a92a72b1de1822899c6310f3769bb",
-  "ref": "refs/tags/v0.432.0",
-  "runId": "46092206837",
-  "generatedAt": "2026-11-28T01:28:33.124Z"
+  "version": "0.433.0",
+  "commit": "867fa7b7d12d9c9fb3c9d5ce2f937a364f1a3ca8",
+  "ref": "refs/tags/v0.433.0",
+  "runId": "47456680013",
+  "generatedAt": "2026-12-05T00:57:40.927Z"
 }
