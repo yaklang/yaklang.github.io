@@ -10,13 +10,14 @@
 
 与相邻库的关系：`aiagent` 是高层编排，底层模型对话由 `ai` 库提供，结构化输出与 schema 由 `liteforge` / `jsonschema` 支撑，知识检索可结合 `rag`，被编排的能力多来自 `hook`/yak 插件。它面向"让 AI 自己完成一串安全任务"的场景。
 
-> 共 65 个函数
+> 共 66 个函数
 
 ## 函数索引
 
 |函数|参数|返回值|说明|
 |:--|:--|:--|:--|
 | [aiagent.AllYakScriptAiTools](#allyakscriptaitools) | - | `[]*aitool.Tool` | 获取数据库中保存的全部 Yak 脚本 AI 工具（导出名为 aiagent.AllYakScriptAiTools） |
+| [aiagent.BashCommandGuard](#bashcommandguard) | `command string` | `map[string]any` | is the default aiagent.BashCommandGuard for scripts |
 | [aiagent.ExtractPlan](#extractplan) | `_ any, text string` | `*PlanResponse, error` | keeps the Yak argument shape. Parsing never creates a runtime or |
 | [aiagent.GetDefaultContextProvider](#getdefaultcontextprovider) | - | `*ContextInput` |  |
 | [aiagent.ImageResult](#imageresult) | `raw []byte, mimeType string, result any` | `*aitool.MediaResult, error` |  |
@@ -77,6 +78,29 @@ AllYakScriptAiTools() []*aitool.Tool
 tools = aiagent.AllYakScriptAiTools()
 dump(tools)
 ``````````````
+
+---
+
+### BashCommandGuard {#bashcommandguard}
+
+```go
+BashCommandGuard(command string) map[string]any
+```
+
+is the default aiagent.BashCommandGuard for scripts
+that are not running under the AI tool host callback.
+
+**参数**
+
+|参数名|类型|说明|
+|:--|:--|:--|
+| command | `string` |  |
+
+**返回值**
+
+|序号|类型|说明|
+|:--|:--|:--|
+| r1 | `map[string]any` |  |
 
 ---
 

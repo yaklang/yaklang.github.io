@@ -76,7 +76,6 @@
 | [yakit.fileDeleteAction](#filedeleteaction) | `isDir bool` | `*YakitFileAction` | 构造一个「删除文件/目录」操作记录（导出名为 yakit.fileDeleteAction） |
 | [yakit.fileReadAction](#filereadaction) | `offset int, length int, unit string, content []byte` | `*YakitFileAction` | 构造一个「读文件」操作记录（导出名为 yakit.fileReadAction） |
 | [yakit.fileStatusAction](#filestatusaction) | `status any` | `*YakitFileAction` | 构造一个「文件状态」操作记录（导出名为 yakit.fileStatusAction） |
-| [yakit.fileWriteAction](#filewriteaction) | `length int, mode string, content []byte` | `*YakitFileAction` | 构造一个「写文件」操作记录（导出名为 yakit.fileWriteAction） |
 
 ## 可变参数函数索引
 
@@ -103,6 +102,7 @@
 | [yakit.UpdateYakitStoreFromGit](#updateyakitstorefromgit) | `ctx context.Context, ghUrl string, proxy ...string` | `error` | LoadYakitThirdpartySourceScripts 从第三方 Git 源拉取并导入 Yakit 插件（导出名为 yakit.UpdateYakitStoreFromGit） |
 | [yakit.Warn](#warn) | `tmp string, items ...any` | - | 向 Yakit 输出一条 warn 级别日志（导出名为 yakit.Warn） |
 | [yakit.fileFindAction](#filefindaction) | `findMode string, findCondition string, findContent ...string` | `*YakitFileAction` | 构造一个「查找文件」操作记录（导出名为 yakit.fileFindAction） |
+| [yakit.fileWriteAction](#filewriteaction) | `length int, mode string, content []byte, beforeContent ...[]byte` | `*YakitFileAction` | 构造一个「写文件」操作记录（导出名为 yakit.fileWriteAction） |
 
 ## 函数详情
 
@@ -1933,40 +1933,6 @@ assert action.Action == "STATUS", "fileStatusAction should build a STATUS action
 
 ---
 
-### fileWriteAction {#filewriteaction}
-
-```go
-fileWriteAction(length int, mode string, content []byte) *YakitFileAction
-```
-
-构造一个「写文件」操作记录（导出名为 yakit.fileWriteAction）
-
-用于在 Agent/插件执行文件写操作时，向 Yakit 上报结构化的操作信息
-
-**参数**
-
-|参数名|类型|说明|
-|:--|:--|:--|
-| length | `int` | 写入长度 |
-| mode | `string` | 写入模式（append 追加 \| cover 覆盖） |
-| content | `[]byte` | 写入的内容 |
-
-**返回值**
-
-|序号|类型|说明|
-|:--|:--|:--|
-| r1 | `*YakitFileAction` | 文件操作记录对象 |
-
-**示例**
-
-``````````````yak
-action = yakit.fileWriteAction(5, "cover", []byte("hello"))
-println(action.Action)   // OUT: WRITE
-assert action.Action == "WRITE", "fileWriteAction should build a WRITE action"
-``````````````
-
----
-
 ## 可变参数函数详情
 
 ### AIAgentSession {#aiagentsession}
@@ -2750,6 +2716,50 @@ fileFindAction(findMode string, findCondition string, findContent ...string) *Ya
 action = yakit.fileFindAction("name", "*.go")
 println(action.Action)   // OUT: FIND
 assert action.Action == "FIND", "fileFindAction should build a FIND action"
+``````````````
+
+---
+
+### fileWriteAction {#filewriteaction}
+
+```go
+fileWriteAction(length int, mode string, content []byte, beforeContent ...[]byte) *YakitFileAction
+```
+
+构造一个「写文件」操作记录（导出名为 yakit.fileWriteAction）
+
+用于在 Agent/插件执行文件写操作时，向 Yakit 上报结构化的操作信息
+
+**必填参数**
+
+|参数名|类型|说明|
+|:--|:--|:--|
+| length | `int` | 写入长度 |
+| mode | `string` | 写入模式（append 追加 \| cover 覆盖） |
+| content | `[]byte` | 写入的内容 |
+
+**可选参数**
+
+|参数名|类型|说明|
+|:--|:--|:--|
+| beforeContent | `...[]byte` | 可选，写入前的文件内容；提供后会计算 added_lines/removed_lines |
+
+**返回值**
+
+|序号|类型|说明|
+|:--|:--|:--|
+| r1 | `*YakitFileAction` | 文件操作记录对象 |
+
+**示例**
+
+``````````````yak
+// 只上报写入动作，不计算行级变化
+action = yakit.fileWriteAction(5, "cover", []byte("hello"))
+println(action.Action)   // OUT: WRITE
+assert action.Action == "WRITE", "fileWriteAction should build a WRITE action"
+
+// 提供写入前内容后，action_message 会带本次 added_lines / removed_lines
+action = yakit.fileWriteAction(5, "cover", []byte("hello"), []byte(""))
 ``````````````
 
 ---

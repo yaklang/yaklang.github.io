@@ -50,7 +50,7 @@ Login(ip string, domain string, user string, password string, port int) (_ bool,
 ### Version {#version}
 
 ```go
-Version(addr string, timeout time.Duration) (_ string, _ []string, finalResult error)
+Version(addr string, timeout time.Duration) (string, []string, error)
 ```
 
 探测目标 RDP 服务的操作系统版本信息
@@ -66,9 +66,9 @@ Version(addr string, timeout time.Duration) (_ string, _ []string, finalResult e
 
 |序号|类型|说明|
 |:--|:--|:--|
-| _ | `string` | 识别到的操作系统版本描述字符串 |
-| _ | `[]string` | 命中的版本指纹细节列表 |
-| finalResult | `error` | 错误信息，探测失败时返回非空 |
+| r1 | `string` | 识别到的操作系统版本描述字符串 |
+| r2 | `[]string` | 命中的版本指纹细节列表 |
+| r3 | `error` | 错误信息，探测失败时返回非空 |
 
 **示例**
 

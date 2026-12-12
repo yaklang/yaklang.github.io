@@ -10,7 +10,7 @@
 
 与相邻库的关系：`yso` 生成的 Payload 经 `poc`/`fuzz`（HTTP 投递）、`t3`/`iiop`（协议通道）、`facades`（JNDI 服务端）发往目标，配合 `dnslog`/`risk` 做无回显验证；底层对象构造能力来自 `java`。
 
-> 共 100 个函数
+> 共 105 个函数
 
 ## 函数索引
 
@@ -41,6 +41,8 @@
 | [yso.evilClassName](#evilclassname) | `className string` | `GenClassOptionFun` | SetClassName |
 | [yso.majorVersion](#majorversion) | `v uint16` | `GenClassOptionFun` | SetMajorVersion |
 | [yso.obfuscationClassConstantPool](#obfuscationclassconstantpool) | - | `GenClassOptionFun` | SetObfuscation |
+| [yso.payloadHelp](#payloadhelp) | `lang string, chain string` | `string, error` |  |
+| [yso.payloadList](#payloadlist) | `lang string` | `[]string, error` |  |
 | [yso.springEchoBody](#springechobody) | - | `GenClassOptionFun` | SetEchoBody |
 | [yso.springHeader](#springheader) | `key string, val string` | `GenClassOptionFun` | SetHeader |
 | [yso.springParam](#springparam) | `val string` | `GenClassOptionFun` | SetParam |
@@ -121,6 +123,9 @@
 | [yso.LoadClassFromBase64](#loadclassfrombase64) | `base64 string, options ...GenClassOptionFun` | `*javaclassparser.ClassObject, error` | 从base64编码的字符串中加载并返回一个javaclassparser.ClassObject对象。 |
 | [yso.LoadClassFromBytes](#loadclassfrombytes) | `bytes []byte, options ...GenClassOptionFun` | `*javaclassparser.ClassObject, error` | 从字节数组中加载并返回一个javaclassparser.ClassObject对象。 |
 | [yso.ToBytes](#tobytes) | `i any, opts ...MarshalOptionFun` | `[]byte, error` | 将 Java 或反序列化对象转换为字节码 |
+| [yso.dotnet](#dotnet) | `chain string, args ...any` | `[]byte, error` |  |
+| [yso.php](#php) | `chain string, args ...any` | `[]byte, error` |  |
+| [yso.pickle](#pickle) | `chain string, args ...any` | `[]byte, error` |  |
 
 ## 函数详情
 
@@ -956,6 +961,53 @@ obfuscationClassConstantPool 请求参数选项函数，用于设置是否混淆
 ``````````````yak
 yso.GetCommonsBeanutils1JavaObject(yso.useRuntimeExecEvilClass(command),yso.obfuscationClassConstantPool())
 ``````````````
+
+---
+
+### payloadHelp {#payloadhelp}
+
+```go
+payloadHelp(lang string, chain string) (string, error)
+```
+
+暂无描述
+
+**参数**
+
+|参数名|类型|说明|
+|:--|:--|:--|
+| lang | `string` |  |
+| chain | `string` |  |
+
+**返回值**
+
+|序号|类型|说明|
+|:--|:--|:--|
+| r1 | `string` |  |
+| r2 | `error` |  |
+
+---
+
+### payloadList {#payloadlist}
+
+```go
+payloadList(lang string) ([]string, error)
+```
+
+暂无描述
+
+**参数**
+
+|参数名|类型|说明|
+|:--|:--|:--|
+| lang | `string` |  |
+
+**返回值**
+
+|序号|类型|说明|
+|:--|:--|:--|
+| r1 | `[]string` |  |
+| r2 | `error` |  |
 
 ---
 
@@ -3447,6 +3499,93 @@ ToBytes(i any, opts ...MarshalOptionFun) ([]byte, error)
 gadgetObj,_ = yso.GetCommonsBeanutils1JavaObject(yso.useBytesEvilClass(bytesCode),yso.obfuscationClassConstantPool(),yso.evilClassName(className),yso.majorVersion(version))
 gadgetBytes,_ = yso.ToBytes(gadgetObj,yso.dirtyDataLength(10000),yso.twoBytesCharString())
 ``````````````
+
+---
+
+### dotnet {#dotnet}
+
+```go
+dotnet(chain string, args ...any) ([]byte, error)
+```
+
+暂无描述
+
+**必填参数**
+
+|参数名|类型|说明|
+|:--|:--|:--|
+| chain | `string` |  |
+
+**可选参数**
+
+|参数名|类型|说明|
+|:--|:--|:--|
+| args | `...any` |  |
+
+**返回值**
+
+|序号|类型|说明|
+|:--|:--|:--|
+| r1 | `[]byte` |  |
+| r2 | `error` |  |
+
+---
+
+### php {#php}
+
+```go
+php(chain string, args ...any) ([]byte, error)
+```
+
+暂无描述
+
+**必填参数**
+
+|参数名|类型|说明|
+|:--|:--|:--|
+| chain | `string` |  |
+
+**可选参数**
+
+|参数名|类型|说明|
+|:--|:--|:--|
+| args | `...any` |  |
+
+**返回值**
+
+|序号|类型|说明|
+|:--|:--|:--|
+| r1 | `[]byte` |  |
+| r2 | `error` |  |
+
+---
+
+### pickle {#pickle}
+
+```go
+pickle(chain string, args ...any) ([]byte, error)
+```
+
+暂无描述
+
+**必填参数**
+
+|参数名|类型|说明|
+|:--|:--|:--|
+| chain | `string` |  |
+
+**可选参数**
+
+|参数名|类型|说明|
+|:--|:--|:--|
+| args | `...any` |  |
+
+**返回值**
+
+|序号|类型|说明|
+|:--|:--|:--|
+| r1 | `[]byte` |  |
+| r2 | `error` |  |
 
 ---
 

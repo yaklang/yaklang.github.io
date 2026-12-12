@@ -6,7 +6,7 @@ servicescan 是服务指纹识别(全连接扫描)模块：对目标主机的端
 
 模块支持服务(nmap)指纹与 Web 指纹两套规则：用 service() 仅跑服务指纹、web() 仅跑 Web 指纹、all() 同时启用；并提供并发(concurrent)、探测超时(probeTimeout)、主动发包(active)、代理(proxy)、可取消上下文(context) 等大量可选项。可与 synscan、ping、spacengine(网络空间测绘) 等模块联动，是资产发现阶段的核心工具。
 
-> 共 33 个函数
+> 共 34 个函数
 
 ## 函数索引
 
@@ -77,7 +77,7 @@ servicescan 库使用的端口扫描类型的方式为全连接扫描，用于�
 
 **可选参数**
 
-可作为可变参数 `opts ...fp.ConfigOption` 传入选项；共 27 个可用选项，详见 [ConfigOption 选项列表](#option-configoption)。
+可作为可变参数 `opts ...fp.ConfigOption` 传入选项；共 28 个可用选项，详见 [ConfigOption 选项列表](#option-configoption)。
 
 **返回值**
 
@@ -153,7 +153,7 @@ ScanFromPing(res chan *pingutil.PingResult, ports string, opts ...fp.ConfigOptio
 
 **可选参数**
 
-可作为可变参数 `opts ...fp.ConfigOption` 传入选项；共 27 个可用选项，详见 [ConfigOption 选项列表](#option-configoption)。
+可作为可变参数 `opts ...fp.ConfigOption` 传入选项；共 28 个可用选项，详见 [ConfigOption 选项列表](#option-configoption)。
 
 **返回值**
 
@@ -204,7 +204,7 @@ Context 契约 (重要):
 
 **可选参数**
 
-可作为可变参数 `opts ...fp.ConfigOption` 传入选项；共 27 个可用选项，详见 [ConfigOption 选项列表](#option-configoption)。
+可作为可变参数 `opts ...fp.ConfigOption` 传入选项；共 28 个可用选项，详见 [ConfigOption 选项列表](#option-configoption)。
 
 **返回值**
 
@@ -239,7 +239,7 @@ Context 契约 (重要):
 
 **可选参数**
 
-可作为可变参数 `opts ...fp.ConfigOption` 传入选项；共 27 个可用选项，详见 [ConfigOption 选项列表](#option-configoption)。
+可作为可变参数 `opts ...fp.ConfigOption` 传入选项；共 28 个可用选项，详见 [ConfigOption 选项列表](#option-configoption)。
 
 **返回值**
 
@@ -267,7 +267,7 @@ servicescan 单体扫描，同步扫描一个目标，主机+端口
 
 **可选参数**
 
-可作为可变参数 `opts ...fp.ConfigOption` 传入选项；共 27 个可用选项，详见 [ConfigOption 选项列表](#option-configoption)。
+可作为可变参数 `opts ...fp.ConfigOption` 传入选项；共 28 个可用选项，详见 [ConfigOption 选项列表](#option-configoption)。
 
 **返回值**
 
@@ -320,6 +320,7 @@ die(err)
 | `servicescan.onFinish` | `cb func(*MatchResult)` | `ConfigOption` | servicescan 的配置选项，设置本次扫描完成单个目标时的回调函数 |
 | `servicescan.onOpen` | `cb func(*MatchResult)` | `ConfigOption` | servicescan 的配置选项，设置本次扫描端口开放时的回调函数 |
 | `servicescan.openPortGuardLimit` | `limit int` | `ConfigOption` | servicescan 的配置选项, 设置单主机开放端口数熔断阈值. |
+| `servicescan.preferVerifiedHTTP` | `enabled bool` | `ConfigOption` |  |
 | `servicescan.probeTimeout` | `f float64` | `ConfigOption` | servicescan 的配置选项，设置每一个探测包的超时时间 |
 | `servicescan.proto` | `proto ...any` | `fp.ConfigOption` | servicescan 的配置选项，用于指定扫描协议 |
 | `servicescan.proxy` | `proxies ...string` | `ConfigOption` | servicescan 的配置选项，设置本次扫描使用的代理 |
