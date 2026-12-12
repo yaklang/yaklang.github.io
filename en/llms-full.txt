@@ -85,11 +85,11 @@ for result = range results {
 
 ## Project facts
 
-- Latest Yakit release: v1.4.9-1204 (retrieved 2026-12-05 at site build time)
-- GitHub stars: yaklang/yakit 7,927
-- GitHub stars: yaklang/yaklang 661
-- GitHub forks: yaklang/yakit 845
-- Yakit v1.4.9-1204 installer sizes: macIntel 213.25 MB, macApple 204.47 MB, linux 214.22 MB, windows 186.95 MB, linuxArm64 210.11 MB
+- Latest Yakit release: v1.4.9-1212 (retrieved 2026-12-12 at site build time)
+- GitHub stars: yaklang/yakit 7,930
+- GitHub stars: yaklang/yaklang 660
+- GitHub forks: yaklang/yakit 843
+- Yakit v1.4.9-1212 installer sizes: macIntel 213.07 MB, macApple 204.79 MB, linux 214.46 MB, windows 185.83 MB, linuxArm64 210.65 MB
 - Releases: https://github.com/yaklang/yakit/releases
 
 ## Documentation index (auto-generated at build time)
