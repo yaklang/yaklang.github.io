@@ -9,7 +9,14 @@
 
 与相邻库的关系：`filesys` 是文件系统抽象层，比 `file` 更适合统一处理 ZIP/内存等虚拟文件系统，常与 `diff`（差异比对）、`zip`（归档）、`ssa`（代码分析）配合。
 
-> 共 12 个函数
+> 共 14 个函数、2 个实例
+
+## 实例
+
+|实例名|类型|说明|
+|:--|:--|:--|
+| SkipAll | `errors.errorString` | &amp;errors.errorString{s: &#34;skip all&#34;} |
+| SkipDir | `errors.errorString` | &amp;errors.errorString{s: &#34;skip dir&#34;} |
 
 ## 函数索引
 
@@ -141,7 +148,7 @@ Recursive(raw string, opts ...Option) error
 
 **可选参数**
 
-可作为可变参数 `opts ...Option` 传入选项；共 8 个可用选项，详见 [Option 选项列表](#option-option)。
+可作为可变参数 `opts ...Option` 传入选项；共 10 个可用选项，详见 [Option 选项列表](#option-option)。
 
 **返回值**
 
@@ -177,6 +184,8 @@ file.Remove(root)
 |:--|:--|:--|:--|
 | `filesys.dir` | `globDir string, opts ...Option` | `Option` | 为匹配指定 glob 目录的子树设置一组单独的遍历选项 |
 | `filesys.onDirStat` | `h func(pathname string, info os.FileInfo)` | `Option` | 设置遍历到每个目录时调用的回调 |
+| `filesys.onDirStatEx` | `h func(pathname string, info os.FileInfo, skipDir func(), stop func())` | `Option` | 设置遍历到每个子目录时调用的回调，提供 skipDir（跳过进入该子目录）与 stop（终止整个遍历）控制函数 |
+| `filesys.onError` | `h func(pathname string, err error)` | `Option` | 设置遍历过程中遇到无法访问的目录或文件时的错误回调（如权限拒绝、坏符号链接、ReadDir/Stat 失败） |
 | `filesys.onFS` | `f fi.FileSystem` | `Option` | 设置遍历所使用的文件系统对象（如 zip 文件系统、内存文件系统等） |
 | `filesys.onFileStat` | `h func(pathname string, info os.FileInfo)` | `Option` | 设置遍历到每个文件（不含目录）时调用的回调 |
 | `filesys.onFileStatEx` | `h func(pathname string, info os.FileInfo, stop func())` | `Option` | 设置遍历到每个文件时调用的回调，并提供一个 stop 函数用于提前终止遍历 |

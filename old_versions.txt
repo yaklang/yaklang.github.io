@@ -32,3 +32,4 @@
 1.4.9-beta9	2026-11-28T01:15:42Z	https://aliyun-oss.yaklang.com/yak/1.4.9-beta9/yaklang-docs-1.4.9-beta9.zip
 1.4.9-beta10	2026-12-05T00:45:24Z	https://aliyun-oss.yaklang.com/yak/1.4.9-beta10/yaklang-docs-1.4.9-beta10.zip
 1.4.9-beta11	2026-12-12T09:15:39Z	https://aliyun-oss.yaklang.com/yak/1.4.9-beta11/yaklang-docs-1.4.9-beta11.zip
+1.4.9-beta13	2026-12-18T21:43:03Z	https://aliyun-oss.yaklang.com/yak/1.4.9-beta13/yaklang-docs-1.4.9-beta13.zip

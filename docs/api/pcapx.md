@@ -2053,7 +2053,7 @@ println(len(raw))
 | `pcapx.pcap_onProtocolMessage` | `callback func(message *ProtocolEvent)` | `CaptureOption` | 注册协议消息回调，配合 StartSniff 或 OpenPcapFile 使用。 |
 | `pcapx.pcap_onProtocolStats` | `callback func(stats ProtocolStats)` | `CaptureOption` | 注册协议分析的最终统计回调，配合 StartSniff 或 OpenPcapFile 使用。 |
 | `pcapx.pcap_onTCPReassemblyStats` | `callback func(stats TCPReassemblyStats)` | `CaptureOption` | 注册捕获及 TCP 重组的最终统计回调，支持单 worker 和多 worker。 |
-| `pcapx.pcap_onTLSClientHello` | `h func(flow *TrafficFlow, hello *tlsutils.HandshakeClientHello)` | `CaptureOption` | 注册一个回调，当捕获到 TLS ClientHello 报文时触发 |
+| `pcapx.pcap_onTLSClientHello` | `h func(flow *pcaputil.TrafficFlow, hello *tlsutils.HandshakeClientHello)` | `pcaputil.CaptureOption` | 注册一个回调，当从重组后的流量帧中解析出 TLS ClientHello 时触发。 |
 | `pcapx.pcap_outputFile` | `filename string` | `CaptureOption` | 将捕获到的原始包保存为新的 pcap 文件，配合 StartSniff 或 OpenPcapFile 使用。 |
 | `pcapx.pcap_protocolBudget` | `maxMessageBytes int, maxBufferedBytes int` | `CaptureOption` | 设置协议解析的单条消息和整次捕获的保留缓冲预算（字节）。 |
 | `pcapx.pcap_protocolDecodeAs` | `transport string, port uint16, protocol string` | `CaptureOption` | WithProtocolDecodeAs selects a native UDP codec on a port. Selection does not |
