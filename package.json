@@ -1,6 +1,6 @@
 {
   "name": "yaklang",
-  "version": "0.434.0",
+  "version": "0.435.0",
   "private": true,
   "scripts": {
     "docusaurus": "docusaurus",
