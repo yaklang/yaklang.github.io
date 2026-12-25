@@ -85,11 +85,11 @@ for result = range results {
 
 ## Project facts
 
-- Latest Yakit release: v1.4.9-1219 (retrieved 2026-12-18 at site build time)
-- GitHub stars: yaklang/yakit 7,953
-- GitHub stars: yaklang/yaklang 663
-- GitHub forks: yaklang/yakit 846
-- Yakit v1.4.9-1219 installer sizes: macIntel 216.47 MB, macApple 206.21 MB, linux 217.9 MB, windows 189.34 MB, linuxArm64 213.86 MB
+- Latest Yakit release: v1.4.10-1225 (retrieved 2026-12-25 at site build time)
+- GitHub stars: yaklang/yakit 7,972
+- GitHub stars: yaklang/yaklang 666
+- GitHub forks: yaklang/yakit 850
+- Yakit v1.4.10-1225 installer sizes: macIntel 227.08 MB, macApple 215.8 MB, linux 227.83 MB, windows 200.9 MB, linuxArm64 224.91 MB
 - Releases: https://github.com/yaklang/yakit/releases
 
 ## Documentation index (auto-generated at build time)
@@ -208,7 +208,7 @@ for result = range results {
 - [amap {#library-amap}](https://yaklang.com/docs/api/amap): amap 库是高德地图（AMap）开放平台 API 的封装，提供地理编码、逆地理编码、POI 检索、路径规划、IP 定位、天气查询等地理信息服务能力。使用前需要申请高德 API Key，通过 amap.apiKey 传入。…
 - [bin {#library-bin}](https://yaklang.com/docs/api/bin): bin 库是二进制结构解析工具，用声明式的"描述符（PartDescriptor）"定义一段二进制数据的字段布局，然后把原始字节按布局解析成结构化结果。它适合解析自定义协议报文、文件格式头、TLV 结构等场景。…
 - [bot {#library-bot}](https://yaklang.com/docs/api/bot): bot 库用于把消息推送到即时通讯机器人（如钉钉、企业微信），常用于扫描完成、发现高危漏洞时的告警通知。它封装了 webhook 调用与签名校验，几行即可把结果推送到群聊。- 创建客户端：bot.New 按选项创建，bot.FromEnv 
-- [browser {#library-browser}](https://yaklang.com/docs/api/browser): browser 库提供对无头/有头 Chrome 浏览器实例的管理能力，基于 CDP（Chrome DevTools Protocol）驱动真实浏览器，用于需要渲染 JS、模拟真实用户行为的爬取、截图与自动化场景。…
+- [browser {#library-browser}](https://yaklang.com/docs/api/browser): browser 库通过 CDP（Chrome DevTools Protocol）驱动 Chrome、Chromium 和 Microsoft Edge，支持有头和无头模式，适合需要渲染 JS、模拟真实用户行为的爬取、截图与自动化场景。…
 - [brute {#library-brute}](https://yaklang.com/docs/api/brute): brute 库是弱口令爆破框架，内置对多种协议/服务（如 SSH、FTP、数据库、Web 等）的爆破插件，支持自定义用户名/密码字典、并发控制与自定义校验回调，是认证安全评估的核心工具。- 选择爆破类型：brute.GetAvailable
 - [bufio {#library-bufio}](https://yaklang.com/docs/api/bufio): bufio 库是 Go 标准库 bufio 的 yak 封装，提供带缓冲的读写器与扫描器，用于高效地按行/按块处理 I/O 流（文件、网络连接、内存缓冲等）。- 读取：bufio.NewReader / bufio.NewReaderSiz
 - [cli {#library-cli}](https://yaklang.com/docs/api/cli): cli 库用于把 yak 脚本变成带参数的命令行工具/插件：声明参数类型、默认值、校验与帮助信息，运行时从命令行或 Yakit 插件界面读取输入。它同时驱动 Yakit 插件的参数表单（含 UI Schema 布局）。…
