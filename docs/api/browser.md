@@ -1,16 +1,17 @@
 # browser {#library-browser}
 
-`browser` 库提供对无头/有头 Chrome 浏览器实例的管理能力，基于 CDP（Chrome DevTools Protocol）驱动真实浏览器，用于需要渲染 JS、模拟真实用户行为的爬取、截图与自动化场景。
+`browser` 库通过 CDP（Chrome DevTools Protocol）驱动 Chrome、Chromium 和 Microsoft Edge，支持有头和无头模式，适合需要渲染 JS、模拟真实用户行为的爬取、截图与自动化场景。
 
 典型使用场景：
 
 - 实例管理：`browser.Open` / `browser.Get` 启动或获取一个浏览器实例，`browser.Close` / `browser.CloseAll` 关闭，`browser.List` 列出当前实例。
 - 环境检查：`browser.HaveBrowserInstalled` 判断本机是否已安装可用浏览器。
 - 启动选项：`browser.headless`（无头模式）、`browser.exePath`（指定可执行文件）、`browser.proxy`（代理）、`browser.wsAddress` / `browser.controlURL`（连接已有浏览器）、`browser.noSandBox` / `browser.leakless` / `browser.timeout` 等。
+- 本地启动时，使用 `browser.userDataDir` 和 `browser.profileDirectory` 复用专用目录下的扩展和站点权限。关闭后保留数据，同一根目录不能被多个进程同时占用。使用 `browser.args` 添加参数，或用 `browser.ignoreDefaultArgs("--disable-popup-blocking")` 恢复浏览器自身的弹窗拦截设置。
 
 与相邻库的关系：相比 `crawler`/`crawlerx` 的 HTTP 层爬取，`browser` 走真实浏览器内核，适合强 JS 渲染的页面；常与 `crawlerx`（浏览器爬虫）配合完成动态站点的资产发现。
 
-> 共 18 个函数
+> 共 22 个函数
 
 ## 函数索引
 
@@ -171,7 +172,7 @@ CloseByID 关闭指定 ID 的浏览器实例（导出名为 browser.Close）
 
 **可选参数**
 
-可作为可变参数 `opts ...BrowserOption` 传入选项；共 9 个可用选项，详见 [BrowserOption 选项列表](#option-browseroption)。
+可作为可变参数 `opts ...BrowserOption` 传入选项；共 13 个可用选项，详见 [BrowserOption 选项列表](#option-browseroption)。
 
 **返回值**
 
@@ -199,7 +200,7 @@ Get(opts ...BrowserOption) (*BrowserInstance, error)
 
 **可选参数**
 
-可作为可变参数 `opts ...BrowserOption` 传入选项；共 9 个可用选项，详见 [BrowserOption 选项列表](#option-browseroption)。
+可作为可变参数 `opts ...BrowserOption` 传入选项；共 13 个可用选项，详见 [BrowserOption 选项列表](#option-browseroption)。
 
 **返回值**
 
@@ -228,7 +229,7 @@ Open(opts ...BrowserOption) (*BrowserInstance, error)
 
 **可选参数**
 
-可作为可变参数 `opts ...BrowserOption` 传入选项；共 9 个可用选项，详见 [BrowserOption 选项列表](#option-browseroption)。
+可作为可变参数 `opts ...BrowserOption` 传入选项；共 13 个可用选项，详见 [BrowserOption 选项列表](#option-browseroption)。
 
 **返回值**
 
@@ -257,13 +258,17 @@ defer browser.CloseAll()
 
 |选项函数|参数|返回值|说明|
 |:--|:--|:--|:--|
+| `browser.args` | `args ...string` | `BrowserOption` | WithArgs 添加本地浏览器启动参数，同名参数以后者为准 |
 | `browser.controlURL` | `controlURL string` | `BrowserOption` | WithControlURL 指定通过 control URL 连接已有浏览器 |
 | `browser.exePath` | `exePath string` | `BrowserOption` | WithExePath 指定浏览器可执行文件路径 |
 | `browser.headless` | `headless bool` | `BrowserOption` | WithHeadless 设置浏览器是否以无头模式启动 |
 | `browser.id` | `id string` | `BrowserOption` | WithID 指定浏览器实例 ID |
+| `browser.ignoreDefaultArgs` | `names ...string` | `BrowserOption` | WithIgnoreDefaultArgs 按名称移除本地浏览器的默认启动参数 |
 | `browser.leakless` | `leakless bool` | `BrowserOption` | WithLeakless 设置是否启用 leakless 守护进程以确保浏览器进程被清理 |
 | `browser.noSandBox` | `noSandBox bool` | `BrowserOption` | WithNoSandBox 设置浏览器是否以 no-sandbox 模式启动 |
+| `browser.profileDirectory` | `name string` | `BrowserOption` | WithProfileDirectory 选择本地浏览器用户数据根目录下的配置文件夹 |
 | `browser.proxy` | `proxyAddress string` | `BrowserOption` | WithProxy 指定浏览器使用的代理地址 |
 | `browser.timeout` | `timeout float64` | `BrowserOption` | WithTimeout 设置浏览器操作的超时时间 |
+| `browser.userDataDir` | `dir string` | `BrowserOption` | WithUserDataDir 指定本地浏览器的持久化用户数据根目录 |
 | `browser.wsAddress` | `wsAddress string` | `BrowserOption` | WithWsAddress 指定通过 WebSocket 地址连接已有浏览器 |
 

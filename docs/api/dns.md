@@ -10,12 +10,13 @@
 
 与相邻库的关系：`dns` 是资产发现的基础设施，常与 `subdomain`（子域枚举）、`dnslog`（带外检测）配合，把域名解析为可扫描的 IP。
 
-> 共 8 个函数
+> 共 9 个函数
 
 ## 函数索引
 
 |函数|参数|返回值|说明|
 |:--|:--|:--|:--|
+| [dns.cache](#cache) | `useCache bool` | `_dnsConfigOpt` | 是一个 DNS 查询配置选项，用于控制是否使用 DNS 查询缓存 |
 | [dns.timeout](#timeout) | `d float64` | `_dnsConfigOpt` | 是一个 DNS 查询配置选项，用于设置查询的超时时间（单位：秒） |
 
 ## 可变参数函数索引
@@ -31,6 +32,36 @@
 | [dns.dnsServers](#dnsservers) | `servers ...string` | `_dnsConfigOpt` | 是一个 DNS 查询配置选项，用于指定自定义的 DNS 服务器列表 |
 
 ## 函数详情
+
+### cache {#cache}
+
+```go
+cache(useCache bool) _dnsConfigOpt
+```
+
+是一个 DNS 查询配置选项，用于控制是否使用 DNS 查询缓存
+
+**参数**
+
+|参数名|类型|说明|
+|:--|:--|:--|
+| useCache | `bool` | 是否使用缓存，默认为 true；设置为 false 时每次查询都会绕过已有缓存 |
+
+**返回值**
+
+|序号|类型|说明|
+|:--|:--|:--|
+| r1 | `_dnsConfigOpt` | 一个 DNS 查询配置选项，作为可变参数传入查询函数 |
+
+**示例**
+
+``````````````yak
+// 禁用缓存查询全部 A 记录，此处仅作示意
+ips = dns.QueryIPAll("www.example.com", dns.cache(false))
+println(ips)
+``````````````
+
+---
 
 ### timeout {#timeout}
 

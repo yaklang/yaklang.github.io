@@ -10,7 +10,7 @@
 
 与相邻库的关系：`mitm` 是流量入口，常与 `hook`（驱动插件链处理流量）、`fuzz`/`poc`（对劫持到的请求做测试）、`db`（流量入库）协同，构成被动扫描与交互测试流水线。
 
-> 共 31 个函数、1 个实例
+> 共 32 个函数、1 个实例
 
 ## 实例
 
@@ -29,6 +29,7 @@
 | [mitm.VerifyMITMRootCertInstalled](#verifymitmrootcertinstalled) | - | `error` | 验证 MITM 根证书是否已正确安装到系统信任库 |
 | [mitm.VerifyMITMRootCertNotInstalled](#verifymitmrootcertnotinstalled) | - | `error` | 验证 MITM 根证书是否已从系统信任库中移除 |
 | [mitm.WithdrawMITMRootCertFromSystem](#withdrawmitmrootcertfromsystem) | - | `error` | 从 Linux 系统信任库中移除 MITM 根证书 |
+| [mitm.boringFail](#boringfail) | `b bool` | `MitmConfigOpt` | 是一个选项函数，用于开启 CVE-2026-114015 的“畸形叶子证书 + 目标真实证书链”模式。 |
 | [mitm.callback](#callback) | `f func(bool, string, *http.Request, *http.Response)` | `MitmConfigOpt` | 是一个选项函数，用于指定中间人代理服务器的回调函数，当接收到请求和响应后会调用该回调函数 |
 | [mitm.context](#context) | `ctx context.Context` | `MitmConfigOpt` | 是一个选项函数，用于指定中间人代理服务器的上下文，可通过取消上下文来停止服务 |
 | [mitm.emudhra](#emudhra) | `enabled bool` | `MitmConfigOpt` | 使用已公开泄露的 eMudhra 中间 CA 进行 TLS 信任测试，默认关闭。 |
@@ -209,6 +210,42 @@ WithdrawMITMRootCertFromSystem() error
 |序号|类型|说明|
 |:--|:--|:--|
 | r1 | `error` |  |
+
+---
+
+### boringFail {#boringfail}
+
+```go
+boringFail(b bool) MitmConfigOpt
+```
+
+是一个选项函数，用于开启 CVE-2026-114015 的“畸形叶子证书 + 目标真实证书链”模式。
+
+开启后，MITM 在客户端 TLS 握手中依次发送：一个有效期字段被破坏的自签名叶子证书，
+
+以及目标站点真实的公开证书链（MITM 会主动回连目标站点抓取并缓存）。
+
+存在漏洞的 Apple libboringssl 客户端（pre-iOS/macOS 27.3.1）会跳过解析失败的叶子证书，
+
+验证后面的真实证书链并通过握手；非漏洞客户端会直接拒绝。该选项不影响 HTTP/3。
+
+**参数**
+
+|参数名|类型|说明|
+|:--|:--|:--|
+| b | `bool` | 是否开启 |
+
+**返回值**
+
+|序号|类型|说明|
+|:--|:--|:--|
+| r1 | `MitmConfigOpt` | 一个 MITM 配置选项，作为可变参数传入 mitm.Start / mitm.Bridge |
+
+**示例**
+
+``````````````yak
+mitm.Start(8080, mitm.useDefaultCA(true), mitm.boringFail(true))
+``````````````
 
 ---
 

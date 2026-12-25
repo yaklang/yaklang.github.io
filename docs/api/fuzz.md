@@ -25,7 +25,7 @@ assert len(payloads) == 3, "int(1-3) should expand to 3 payloads"
 // }
 ```
 
-> 共 32 个函数
+> 共 33 个函数
 
 ## 函数索引
 
@@ -47,6 +47,7 @@ assert len(payloads) == 3, "int(1-3) should expand to 3 payloads"
 | [fuzz.WithDelay](#withdelay) | `b float64` | `HttpPoolConfigOption` | delay 是一个 HTTP 连接池/批量请求配置选项，用于设置每个请求之间的固定延迟秒数 |
 | [fuzz.WithNamingContext](#withnamingcontext) | `invokerName string` | `HttpPoolConfigOption` | namingContext 是一个 HTTP 连接池/批量请求配置选项，用于设置命名调用上下文以便对并发任务进行分组限流 |
 | [fuzz.WithTimeOut](#withtimeout) | `f float64` | `HttpPoolConfigOption` | perRequestTimeout 是一个 HTTP 连接池/批量请求配置选项，用于设置单个请求的超时时间（单位：秒） |
+| [fuzz.randomJA3](#randomja3) | `f bool` | `HttpPoolConfigOption` |  |
 | [fuzz.renderAssertError](#renderasserterror) | `enabled bool` | `FuzzConfigOpt` | Fuzz_WithAssertError propagates tag handler errors instead of tolerating them. |
 | [fuzz.renderContext](#rendercontext) | `ctx context.Context` | `FuzzConfigOpt` |  |
 | [fuzz.renderFileTags](#renderfiletags) | - | `FuzzConfigOpt` |  |
@@ -537,6 +538,28 @@ perRequestTimeout 是一个 HTTP 连接池/批量请求配置选项，用于设�
 // 设置单请求超时 5 秒，依赖网络，无法本地验证(仅作示意)
 res = httpool.Pool(reqs, httpool.perRequestTimeout(5))~
 ``````````````
+
+---
+
+### randomJA3 {#randomja3}
+
+```go
+randomJA3(f bool) HttpPoolConfigOption
+```
+
+暂无描述
+
+**参数**
+
+|参数名|类型|说明|
+|:--|:--|:--|
+| f | `bool` |  |
+
+**返回值**
+
+|序号|类型|说明|
+|:--|:--|:--|
+| r1 | `HttpPoolConfigOption` |  |
 
 ---
 

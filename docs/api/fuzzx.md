@@ -9,7 +9,7 @@
 
 与相邻库的关系：`fuzzx` 与 `fuzz` 同源、定位一致（HTTP 变异测试），常配合 `httpool`（请求池）与 `poc`（精确请求）使用。
 
-> 共 18 个函数
+> 共 19 个函数
 
 ## 函数索引
 
@@ -28,6 +28,7 @@
 | [fuzzx.noFixContentLength](#nofixcontentlength) | `f bool` | `HttpPoolConfigOption` | 是一个 HTTP 连接池/批量请求配置选项，用于开启「不修复数据包」模式 |
 | [fuzzx.noRedirect](#noredirect) | `i bool` | `HttpPoolConfigOption` | 是一个 HTTP 连接池/批量请求配置选项，用于设置是否禁止跟随重定向 |
 | [fuzzx.port](#port) | `port int` | `HttpPoolConfigOption` | 是一个 HTTP 连接池/批量请求配置选项，用于强制指定请求实际连接的目标端口 |
+| [fuzzx.randomJA3](#randomja3) | `f bool` | `HttpPoolConfigOption` |  |
 | [fuzzx.redirectTimes](#redirecttimes) | `f int` | `HttpPoolConfigOption` | 是一个 HTTP 连接池/批量请求配置选项，用于设置最大重定向跟随次数 |
 | [fuzzx.runtimeID](#runtimeid) | `i string` | `HttpPoolConfigOption` | 是一个 HTTP 连接池/批量请求配置选项，用于设置运行时 ID 以便结果关联与追踪 |
 | [fuzzx.source](#source) | `i string` | `HttpPoolConfigOption` | 是一个 HTTP 连接池/批量请求配置选项，用于标记请求的来源（如关联的插件名） |
@@ -426,6 +427,28 @@ port(port int) HttpPoolConfigOption
 // 强制连接 8080 端口，依赖网络，无法本地验证(仅作示意)
 res = httpool.Pool(reqs, httpool.host("127.0.0.1", false), httpool.port(8080))~
 ``````````````
+
+---
+
+### randomJA3 {#randomja3}
+
+```go
+randomJA3(f bool) HttpPoolConfigOption
+```
+
+暂无描述
+
+**参数**
+
+|参数名|类型|说明|
+|:--|:--|:--|
+| f | `bool` |  |
+
+**返回值**
+
+|序号|类型|说明|
+|:--|:--|:--|
+| r1 | `HttpPoolConfigOption` |  |
 
 ---
 
